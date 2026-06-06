@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: azure-user-service-config
+  namespace: user-demo
+data:
+  SERVER_PORT: "8080"
