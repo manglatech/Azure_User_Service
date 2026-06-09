@@ -23,11 +23,43 @@ spec:
             - containerPort: 8080
               name: http
           env:
+            # Non-sensitive config from ConfigMap
             - name: SERVER_PORT
               valueFrom:
                 configMapKeyRef:
                   name: azure-user-service-config
                   key: SERVER_PORT
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: azure-user-service-config
+                  key: SPRING_DATASOURCE_URL
+            - name: SPRING_DATASOURCE_DRIVER
+              valueFrom:
+                configMapKeyRef:
+                  name: azure-user-service-config
+                  key: SPRING_DATASOURCE_DRIVER
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: azure-user-service-config
+                  key: SPRING_DATASOURCE_USERNAME
+            - name: SPRING_JPA_DDL_AUTO
+              valueFrom:
+                configMapKeyRef:
+                  name: azure-user-service-config
+                  key: SPRING_JPA_DDL_AUTO
+            # Sensitive credentials from Secret
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: user-service-auth
+                  key: SPRING_DATASOURCE_PASSWORD
+            - name: APP_SECURITY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: user-service-auth
+                  key: APP_SECURITY_API_KEY
           resources:
             requests:
               cpu: 100m

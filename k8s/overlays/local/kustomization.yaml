@@ -5,7 +5,7 @@ resources:
 images:
   - name: azure-user-service
     newName: azure-user-service
-    newTag: "1.0.0"
+    newTag: "20260609-152639"
 patches:
   - target:
       kind: Deployment

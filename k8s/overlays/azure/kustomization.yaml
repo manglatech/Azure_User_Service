@@ -5,4 +5,4 @@ resources:
 images:
   - name: azure-user-service
     newName: aksdemodemo656256.azurecr.io/azure-user-service
-    newTag: "1.0.0"
+    newTag: "20260609-160839"

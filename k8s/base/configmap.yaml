@@ -3,5 +3,13 @@ kind: ConfigMap
 metadata:
   name: azure-user-service-config
   namespace: user-demo
+  labels:
+    app.kubernetes.io/name: azure-user-service
+    app.kubernetes.io/component: config
 data:
   SERVER_PORT: "8080"
+  # H2 in-memory DB — swap for Azure SQL JDBC URL in production
+  SPRING_DATASOURCE_URL: "jdbc:h2:mem:userdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
+  SPRING_DATASOURCE_DRIVER: "org.h2.Driver"
+  SPRING_DATASOURCE_USERNAME: "sa"
+  SPRING_JPA_DDL_AUTO: "create-drop"

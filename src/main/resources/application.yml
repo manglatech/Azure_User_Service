@@ -4,6 +4,23 @@ server:
 spring:
   application:
     name: azure-user-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:userdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_DDL_AUTO:create-drop}
+    show-sql: false
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+app:
+  security:
+    api-key: ${APP_SECURITY_API_KEY:dev-api-key-not-for-production}
 
 management:
   endpoints:

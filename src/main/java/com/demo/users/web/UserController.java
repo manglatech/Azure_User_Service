@@ -1,10 +1,10 @@
 package com.demo.users.web;
 
 import com.demo.users.model.User;
+import com.demo.users.model.UserRequest;
 import com.demo.users.service.UserService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -26,5 +26,16 @@ public class UserController {
                 "count", users.size(),
                 "users", users
         );
+    }
+
+    @PostMapping("/users")
+    @ResponseStatus(HttpStatus.CREATED)
+    public User createUser(@RequestBody UserRequest request) {
+        return userService.create(request);
+    }
+
+    @PutMapping("/users/{id}")
+    public User updateUser(@PathVariable Long id, @RequestBody UserRequest request) {
+        return userService.update(id, request);
     }
 }
